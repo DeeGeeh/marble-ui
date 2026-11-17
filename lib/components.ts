@@ -130,7 +130,12 @@ const byGroup: Record<ComponentPage["group"], Entry[]> = {
       "Context Menu",
       "A menu that opens where you right-click.",
     ],
-    ["command", "Command", "A searchable command palette."],
+    [
+      "command",
+      "Command",
+      "A searchable command palette.",
+      { examples: ["command", "command-preview"] },
+    ],
   ],
   Navigation: [
     [

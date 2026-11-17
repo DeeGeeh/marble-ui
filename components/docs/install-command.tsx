@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { PackageManagerIcon } from "./package-manager-icon"
 
 export function usePackageManager() {
@@ -29,13 +30,49 @@ export function usePackageManager() {
 
 export function InstallCommand({
   className,
+  picker = "select",
   ...what
-}: ({ items: readonly string[] } | { args: string }) & { className?: string }) {
+}: ({ items: readonly string[] } | { args: string }) & {
+  className?: string
+  picker?: "select" | "tabs"
+}) {
   const [pm, setPm] = usePackageManager()
   const command =
     "items" in what ? addCommand(what.items, pm) : shadcnCommand(what.args, pm)
-  const [, copy] = useCopyToClipboard()
-  const [copied, setCopied] = useState(false)
+
+  if (picker === "tabs")
+    return (
+      <Tabs
+        value={pm}
+        onValueChange={(next: PackageManager) => setPm(next)}
+        className={cn(
+          "w-full min-w-0 gap-0 overflow-hidden rounded-xl border bg-card shadow-well not-prose",
+          className
+        )}
+      >
+        <TabsList variant="line" className="w-full justify-start px-2">
+          {packageManagers.map((manager) => (
+            <TabsTrigger
+              key={manager}
+              value={manager}
+              className="flex-none px-2"
+            >
+              <PackageManagerIcon pm={manager} />
+              {manager}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <div className="flex h-11 min-w-0 items-center gap-2 pr-1.5 pl-3.5 inset-shadow-seam-y">
+          <code
+            title={command}
+            className="min-w-0 flex-1 truncate text-left font-mono text-sm"
+          >
+            {command}
+          </code>
+          <CopyButton command={command} />
+        </div>
+      </Tabs>
+    )
 
   return (
     <div className={cn("flex w-full min-w-0 not-prose", className)}>
@@ -73,26 +110,34 @@ export function InstallCommand({
         >
           {command}
         </code>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label={copied ? "Copied" : "Copy command"}
-          data-copied={copied || undefined}
-          className="group/copy shrink-0"
-          onClick={() =>
-            copy(command).then((ok) => {
-              if (!ok) return
-              setCopied(true)
-              setTimeout(() => setCopied(false), 1600)
-            })
-          }
-        >
-          <span className="grid *:col-start-1 *:row-start-1 *:transition-[opacity,scale,filter] *:duration-150 *:ease-out">
-            <Square2StackIcon className="group-data-copied/copy:scale-75 group-data-copied/copy:opacity-0 group-data-copied/copy:blur-[2px]" />
-            <CheckIcon className="scale-75 opacity-0 blur-[2px] group-data-copied/copy:scale-100 group-data-copied/copy:opacity-100 group-data-copied/copy:blur-none" />
-          </span>
-        </Button>
+        <CopyButton command={command} />
       </div>
     </div>
+  )
+}
+
+function CopyButton({ command }: { command: string }) {
+  const [, copy] = useCopyToClipboard()
+  const [copied, setCopied] = useState(false)
+  return (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      aria-label={copied ? "Copied" : "Copy command"}
+      data-copied={copied || undefined}
+      className="group/copy shrink-0"
+      onClick={() =>
+        copy(command).then((ok) => {
+          if (!ok) return
+          setCopied(true)
+          setTimeout(() => setCopied(false), 1600)
+        })
+      }
+    >
+      <span className="grid *:col-start-1 *:row-start-1 *:transition-[opacity,scale,filter] *:duration-150 *:ease-out">
+        <Square2StackIcon className="group-data-copied/copy:scale-75 group-data-copied/copy:opacity-0 group-data-copied/copy:blur-[2px]" />
+        <CheckIcon className="scale-75 opacity-0 blur-[2px] group-data-copied/copy:scale-100 group-data-copied/copy:opacity-100 group-data-copied/copy:blur-none" />
+      </span>
+    </Button>
   )
 }

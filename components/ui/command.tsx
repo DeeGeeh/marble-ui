@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Command as CommandPrimitive } from "cmdk"
+import { Command as CommandPrimitive, useCommandState } from "cmdk"
 import { cn } from "@/lib/utils"
 
 import {
@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { InputGroup, InputGroupAddon } from "@/components/ui/input-group"
+import { Kbd } from "@/components/ui/kbd"
 import { CheckIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline"
 
 function Command({
@@ -22,7 +23,7 @@ function Command({
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        "flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1.5 text-popover-foreground",
+        "rim relative grid size-full grid-cols-1 content-start overflow-hidden rounded-xl bg-popover marble p-1.5 text-popover-foreground shadow-md in-data-[slot=dialog-content]:rim-none in-data-[slot=dialog-content]:shadow-none sm:has-data-[slot=command-preview]:grid-cols-[16rem_1fr] sm:has-data-[slot=command-preview]:*:data-[slot=command-list]:max-h-80",
         className
       )}
       {...props}
@@ -69,8 +70,8 @@ function CommandInput({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
-    <div data-slot="command-input-wrapper" className="p-1 pb-0">
-      <InputGroup className="h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2!">
+    <div data-slot="command-input-wrapper" className="col-span-full p-1 pb-0">
+      <InputGroup className="*:data-[slot=input-group-addon]:pl-2.5">
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
@@ -95,7 +96,7 @@ function CommandList({
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "relative no-scrollbar max-h-72 scroll-fade-y scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain outline-none",
+        "relative no-scrollbar max-h-72 min-w-0 scroll-fade-y scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain outline-none",
         className
       )}
       {...props}
@@ -139,7 +140,10 @@ function CommandSeparator({
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
-      className={cn("-mx-1.5 h-px bg-border", className)}
+      className={cn(
+        "-mx-1.5 h-px bg-border shadow-[0_1px_0_var(--highlight)]",
+        className
+      )}
       {...props}
     />
   )
@@ -168,16 +172,36 @@ function CommandItem({
 function CommandShortcut({
   className,
   ...props
-}: React.ComponentProps<"span">) {
+}: React.ComponentProps<typeof Kbd>) {
   return (
-    <span
+    <Kbd
       data-slot="command-shortcut"
+      className={cn("ml-auto", className)}
+      {...props}
+    />
+  )
+}
+
+function CommandPreview({
+  className,
+  children,
+  ...props
+}: Omit<React.ComponentProps<"div">, "children"> & {
+  children: (value: string) => React.ReactNode
+}) {
+  const value = React.useDeferredValue(useCommandState((state) => state.value))
+  if (!value) return null
+  return (
+    <div
+      data-slot="command-preview"
       className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground",
+        "m-1.5 hidden min-w-0 flex-col overflow-hidden rounded-lg bg-muted/50 marble shadow-well sm:flex",
         className
       )}
       {...props}
-    />
+    >
+      {children(value)}
+    </div>
   )
 }
 
@@ -191,4 +215,5 @@ export {
   CommandItem,
   CommandShortcut,
   CommandSeparator,
+  CommandPreview,
 }

@@ -121,6 +121,7 @@
   --color-primary-text: var(--primary-text);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
+  --color-scrim: var(--scrim);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --color-foreground: var(--foreground);
@@ -144,7 +145,7 @@
     inset -1px -2px 0 0 var(--face, transparent),
     inset -2px -3px 1px 0 color-mix(in oklch, var(--highlight) 22%, transparent),
     inset 0 -7px 9px -5px oklch(0 0 0 / 0.2),
-    0 3px 0 0
+    0 var(--key-depth, 3px) 0 0
       var(--lip, color-mix(in oklch, var(--face, var(--edge)), black 30%)),
     0 6px 12px -5px oklch(0 0 0 / 0.24);
   --shadow-key-pressed:
@@ -220,6 +221,7 @@
   --engrave: 0 1px 0 oklch(1 0 0 / 0.85);
   --edge: oklch(0.3 0.01 var(--tint) / 0.18);
   --drop: oklch(0.25 0.01 var(--tint) / 0.14);
+  --scrim: oklch(0.3 0.02 var(--tint) / 0.24);
   --sheen: oklch(1 0 0 / 0.55);
   --shade: oklch(0 0 0 / 0.18);
   --skeleton-sheen: oklch(1 0 0 / 0.7);
@@ -256,6 +258,7 @@
   --engrave: 0 -1px 0 oklch(0 0 0 / 0.6);
   --edge: oklch(0 0 0 / 0.4);
   --drop: oklch(0 0 0 / 0.35);
+  --scrim: oklch(0 0 0 / 0.5);
   --sheen: oklch(1 0 0 / 0.3);
   --shade: oklch(0 0 0 / 0.4);
   --skeleton-sheen: oklch(1 0 0 / 0.06);
@@ -325,6 +328,7 @@
     linear-gradient(to bottom, transparent 50%, var(--shade) 90%, var(--bounce));
 }
 @utility key {
+  --key-depth: 3px;
   background-color: var(--face);
   background-image: linear-gradient(
     to bottom,
@@ -372,6 +376,11 @@
   }
   ::-webkit-scrollbar-corner {
     background: transparent;
+  }
+  /* Heroicons outline is drawn for 24px; at the kit's 16px a 1.5 stroke
+     lands at 1px and smears. 2 keeps it ~1.33px and crisp. */
+  [data-slot="icon"][stroke] {
+    stroke-width: 2;
   }
   @supports not selector(::-webkit-scrollbar) {
     * {

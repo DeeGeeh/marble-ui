@@ -39,7 +39,7 @@ const tabsListVariants = cva(
 
 const indicatorVariants = {
   default:
-    "h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-md bg-card shadow-stone dark:bg-input/30 dark:ring-1 dark:ring-input dark:ring-inset",
+    "h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-md bg-card gloss-sheen shadow-stone",
   line: "rounded-full bg-foreground group-data-horizontal/tabs:h-0.5 group-data-horizontal/tabs:w-(--active-tab-width) group-data-horizontal/tabs:translate-x-(--active-tab-left) group-data-horizontal/tabs:translate-y-[calc(var(--active-tab-top)+var(--active-tab-height)+3px)] group-data-vertical/tabs:h-(--active-tab-height) group-data-vertical/tabs:w-0.5 group-data-vertical/tabs:translate-x-[calc(var(--active-tab-left)+var(--active-tab-width)+2px)] group-data-vertical/tabs:translate-y-(--active-tab-top)",
 } satisfies Record<
   NonNullable<VariantProps<typeof tabsListVariants>["variant"]>,

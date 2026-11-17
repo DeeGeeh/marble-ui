@@ -29,7 +29,7 @@ export async function ComponentInstall({
         <TabsTrigger value="manual">Manual</TabsTrigger>
       </TabsList>
       <TabsContent value="cli">
-        <InstallCommand items={items} />
+        <InstallCommand items={items} picker="tabs" />
       </TabsContent>
       <TabsContent value="manual" className="flex flex-col gap-4">
         <p className="text-sm text-muted-foreground">

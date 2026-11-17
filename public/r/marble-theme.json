@@ -65,6 +65,7 @@
       "color-primary-text": "var(--primary-text)",
       "color-popover-foreground": "var(--popover-foreground)",
       "color-popover": "var(--popover)",
+      "color-scrim": "var(--scrim)",
       "color-card-foreground": "var(--card-foreground)",
       "color-card": "var(--card)",
       "color-foreground": "var(--foreground)",
@@ -77,7 +78,7 @@
       "radius-3xl": "calc(var(--radius) * 2.2)",
       "radius-4xl": "calc(var(--radius) * 2.6)",
       "shadow-stone": "inset 0 0 0 1px oklch(1 0 0 / 0.12),\n    inset 0 1px 0 0 color-mix(in oklch, var(--highlight) 75%, transparent),\n    inset 0 -1px 0 0 color-mix(in oklch, var(--highlight) 22%, transparent),\n    inset 0 -4px 6px -4px oklch(0 0 0 / 0.18), 0 1px 2px 0 oklch(0 0 0 / 0.18),\n    0 3px 6px -3px oklch(0 0 0 / 0.2)",
-      "shadow-key": "inset 1px 2px 0 0 var(--face, transparent),\n    inset 2px 3px 1px 0 color-mix(in oklch, var(--highlight) 65%, transparent),\n    inset -1px -2px 0 0 var(--face, transparent),\n    inset -2px -3px 1px 0 color-mix(in oklch, var(--highlight) 22%, transparent),\n    inset 0 -7px 9px -5px oklch(0 0 0 / 0.2),\n    0 3px 0 0\n      var(--lip, color-mix(in oklch, var(--face, var(--edge)), black 30%)),\n    0 6px 12px -5px oklch(0 0 0 / 0.24)",
+      "shadow-key": "inset 1px 2px 0 0 var(--face, transparent),\n    inset 2px 3px 1px 0 color-mix(in oklch, var(--highlight) 65%, transparent),\n    inset -1px -2px 0 0 var(--face, transparent),\n    inset -2px -3px 1px 0 color-mix(in oklch, var(--highlight) 22%, transparent),\n    inset 0 -7px 9px -5px oklch(0 0 0 / 0.2),\n    0 var(--key-depth, 3px) 0 0\n      var(--lip, color-mix(in oklch, var(--face, var(--edge)), black 30%)),\n    0 6px 12px -5px oklch(0 0 0 / 0.24)",
       "shadow-key-pressed": "inset 1px 2px 0 0 var(--face, transparent),\n    inset 2px 3px 1px 0 color-mix(in oklch, var(--highlight) 25%, transparent),\n    inset -1px -2px 0 0 var(--face, transparent),\n    inset -2px -3px 1px 0 color-mix(in oklch, var(--highlight) 7%, transparent),\n    inset 0 2px 6px -2px oklch(0 0 0 / 0.2),\n    0 1px 0 0\n      var(--lip, color-mix(in oklch, var(--face, var(--edge)), black 30%)),\n    0 2px 4px -2px oklch(0 0 0 / 0.14)",
       "inset-shadow-seam-x": "inset 1px 0 0 var(--edge), inset 2px 0 0 var(--highlight)",
       "inset-shadow-seam-y": "inset 0 1px 0 var(--edge), inset 0 2px 0 var(--highlight)",
@@ -136,6 +137,7 @@
       "engrave": "0 1px 0 oklch(1 0 0 / 0.85)",
       "edge": "oklch(0.3 0.01 var(--tint) / 0.18)",
       "drop": "oklch(0.25 0.01 var(--tint) / 0.14)",
+      "scrim": "oklch(0.3 0.02 var(--tint) / 0.24)",
       "sheen": "oklch(1 0 0 / 0.55)",
       "shade": "oklch(0 0 0 / 0.18)",
       "skeleton-sheen": "oklch(1 0 0 / 0.7)",
@@ -170,6 +172,7 @@
       "engrave": "0 -1px 0 oklch(0 0 0 / 0.6)",
       "edge": "oklch(0 0 0 / 0.4)",
       "drop": "oklch(0 0 0 / 0.35)",
+      "scrim": "oklch(0 0 0 / 0.5)",
       "sheen": "oklch(1 0 0 / 0.3)",
       "shade": "oklch(0 0 0 / 0.4)",
       "skeleton-sheen": "oklch(1 0 0 / 0.06)",
@@ -287,6 +290,7 @@
       "background-image": "var(--gloss-reflection),\n    linear-gradient(to bottom, transparent 50%, var(--shade) 90%, var(--bounce))"
     },
     "@utility key": {
+      "--key-depth": "3px",
       "background-color": "var(--face)",
       "background-image": "linear-gradient(\n    to bottom,\n    oklch(1 0 0 / 0.07),\n    transparent 45%,\n    oklch(0 0 0 / 0.1)\n  )"
     },
@@ -328,6 +332,9 @@
       },
       "::-webkit-scrollbar-corner": {
         "background": "transparent"
+      },
+      "[data-slot=\"icon\"][stroke]": {
+        "stroke-width": "2"
       },
       "@supports not selector(::-webkit-scrollbar)": {
         "*": {

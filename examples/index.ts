@@ -27,6 +27,7 @@ export const examples: Record<
   collapsible: () => import("./collapsible"),
   combobox: () => import("./combobox"),
   command: () => import("./command"),
+  "command-preview": () => import("./command-preview"),
   "context-menu": () => import("./context-menu"),
   "data-table": () => import("./data-table"),
   "date-picker": () => import("./date-picker"),

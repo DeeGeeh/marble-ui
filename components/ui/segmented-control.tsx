@@ -17,7 +17,7 @@ function SegmentedControl({
     props: mergeProps<"div">(
       {
         className: cn(
-          "relative isolate inline-flex w-fit items-center rounded-lg bg-muted p-[3px] text-muted-foreground shadow-well",
+          "relative isolate inline-flex h-9 w-fit items-stretch rounded-lg bg-muted p-[3px] text-muted-foreground shadow-well",
           className
         ),
         children: (
@@ -44,9 +44,9 @@ function SegmentedControlItem({
     props: mergeProps<"button">(
       {
         className: cn(
-          "relative inline-flex h-[calc(--spacing(9)-7px)] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-foreground/70 transition-colors outline-none select-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-          "aria-[current=page]:text-foreground data-pressed:text-foreground dark:aria-[current=page]:text-foreground dark:data-pressed:text-foreground data-checked:text-foreground dark:data-checked:text-foreground",
-          "not-in-data-[indicator=ready]:data-pressed:bg-card not-in-data-[indicator=ready]:data-pressed:shadow-stone not-in-data-[indicator=ready]:data-checked:bg-card not-in-data-[indicator=ready]:data-checked:shadow-stone",
+          "relative inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-foreground/70 transition-colors outline-none select-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          "aria-[current=page]:text-primary-text data-pressed:text-primary-text dark:aria-[current=page]:text-primary-text dark:data-pressed:text-primary-text data-checked:text-primary-text dark:data-checked:text-primary-text",
+          "not-in-data-[indicator=ready]:data-pressed:bg-card not-in-data-[indicator=ready]:data-pressed:gloss-sheen not-in-data-[indicator=ready]:data-pressed:shadow-stone not-in-data-[indicator=ready]:data-checked:bg-card not-in-data-[indicator=ready]:data-checked:gloss-sheen not-in-data-[indicator=ready]:data-checked:shadow-stone",
           className
         ),
         ...(render ? {} : { type: "button" as const }),
@@ -72,7 +72,8 @@ function SegmentedControlIndicator() {
     if (!root) return
 
     const update = () => {
-      const item = root.querySelector<HTMLElement>(activeItem)
+      const active = root.querySelectorAll<HTMLElement>(activeItem)
+      const item = active.length === 1 ? active[0] : null
       const next = item && {
         left: item.offsetLeft,
         top: item.offsetTop,
@@ -127,7 +128,7 @@ function SegmentedControlIndicator() {
       aria-hidden
       hidden={!rect}
       data-slot="segmented-control-indicator"
-      className="pointer-events-none absolute top-0 left-0 -z-1 h-(--h) w-(--w) translate-x-(--x) translate-y-(--y) rounded-md bg-card shadow-stone transition-[translate,width,height] duration-200 ease-in-out motion-reduce:transition-none dark:bg-input/30 dark:ring-1 dark:ring-input dark:ring-inset"
+      className="pointer-events-none absolute top-0 left-0 -z-1 h-(--h) w-(--w) translate-x-(--x) translate-y-(--y) rounded-md bg-card gloss-sheen shadow-stone transition-[translate,width,height] duration-200 ease-in-out motion-reduce:transition-none"
       style={
         {
           "--x": `${rect?.left ?? 0}px`,

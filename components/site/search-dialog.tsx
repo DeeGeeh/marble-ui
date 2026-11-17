@@ -1,13 +1,6 @@
 "use client"
 
-import {
-  createElement,
-  Suspense,
-  use,
-  useDeferredValue,
-  useEffect,
-  useState,
-} from "react"
+import { createElement, Suspense, use, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import {
   DocumentTextIcon,
@@ -15,12 +8,10 @@ import {
   MagnifyingGlassIcon,
 } from "@heroicons/react/24/outline"
 import { useFetchSearch } from "fumadocs-core/search/client"
-import { useMediaQuery } from "usehooks-ts"
 import type { SharedProps } from "fumadocs-ui/contexts/search"
 
 import { componentPage, componentPages, groups } from "@/lib/components"
 import { examples } from "@/examples"
-import { cn } from "@/lib/utils"
 import { Fit } from "@/components/docs/fit"
 import {
   Command,
@@ -30,6 +21,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
+  CommandPreview,
 } from "@/components/ui/command"
 import {
   Empty,
@@ -38,6 +30,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty"
+import { Kbd } from "@/components/ui/kbd"
 
 type Hit = { id: string; url: string; label: string; heading?: boolean }
 
@@ -59,14 +52,12 @@ export function SearchDialog({ open, onOpenChange }: SharedProps) {
   const { search, onSearchChange, isLoading, data } = useFetchSearch({
     delayMs: 200,
   })
-  const [active, setActive] = useState("")
-  const wide = useMediaQuery("(min-width: 40rem)")
 
   useEffect(() => {
-    if (!open || !wide) return
+    if (!open || !matchMedia("(min-width: 40rem)").matches) return
     const id = setTimeout(() => Object.keys(examples).forEach(load))
     return () => clearTimeout(id)
-  }, [open, wide])
+  }, [open])
 
   const sections: [string, Hit[]][] =
     search && data
@@ -95,10 +86,9 @@ export function SearchDialog({ open, onOpenChange }: SharedProps) {
         ])
 
   const empty = !isLoading && sections.every(([, hits]) => hits.length === 0)
-  const all = sections.flatMap(([, hits]) => hits)
-  const current = all.find((h) => h.id === active) ?? all[0]
-  const hit = useDeferredValue(current)
-  const page = hit && componentPage(slugOf(hit.url) ?? "")
+  const hits = new Map(
+    sections.flatMap(([, h]) => h.map((hit) => [hit.id, hit]))
+  )
 
   return (
     <CommandDialog
@@ -108,90 +98,101 @@ export function SearchDialog({ open, onOpenChange }: SharedProps) {
       description="Search the docs and components"
       className="sm:max-w-3xl"
     >
-      <Command
-        shouldFilter={false}
-        disablePointerSelection
-        value={current?.id ?? ""}
-        onValueChange={setActive}
-      >
+      <Command shouldFilter={false} disablePointerSelection>
         <CommandInput
           value={search}
           onValueChange={onSearchChange}
           placeholder="Search components and docs…"
         />
-        <div className="flex h-96">
-          <CommandList
-            className={cn("max-h-none w-full shrink-0", !empty && "sm:w-64")}
-          >
-            <CommandEmpty className="flex h-full items-center justify-center">
-              <Empty>
-                <EmptyHeader>
-                  <EmptyMedia variant="icon">
-                    <MagnifyingGlassIcon />
-                  </EmptyMedia>
-                  <EmptyTitle>No results</EmptyTitle>
-                  <EmptyDescription>
-                    Nothing matches &ldquo;{search}&rdquo;.
-                  </EmptyDescription>
-                </EmptyHeader>
-              </Empty>
-            </CommandEmpty>
-            {sections.map(
-              ([group, hits]) =>
-                hits.length > 0 && (
-                  <CommandGroup key={group} heading={group}>
-                    {hits.map((h) => {
-                      const Icon = h.heading ? HashtagIcon : DocumentTextIcon
-                      return (
-                        <CommandItem
-                          key={h.id}
-                          value={h.id}
-                          className="hover:bg-muted"
-                          onSelect={() => {
-                            router.push(h.url)
-                            onOpenChange(false)
-                          }}
-                        >
-                          {!slugOf(h.url) && (
-                            <Icon className="text-muted-foreground" />
-                          )}
-                          <span className="truncate">{h.label}</span>
-                        </CommandItem>
-                      )
-                    })}
-                  </CommandGroup>
-                )
-            )}
-          </CommandList>
-          {!empty && wide && (
-            <div className="m-1.5 flex flex-1 flex-col overflow-hidden rounded-lg border bg-muted/50 marble shadow-well">
-              {page ? (
-                <>
-                  <div inert className="min-h-0 flex-1 p-6">
-                    <Fit key={page.slug}>
-                      <Suspense>
-                        <Example slug={page.examples[0]} />
-                      </Suspense>
-                    </Fit>
-                  </div>
-                  <div className="border-t bg-card px-4 py-3">
-                    <p className="font-medium">{page.title}</p>
-                    <p className="line-clamp-1 text-sm text-muted-foreground">
-                      {page.description}
-                    </p>
-                  </div>
-                </>
-              ) : (
-                hit && (
-                  <p className="m-auto max-w-xs p-6 text-center text-sm text-muted-foreground">
-                    {hit.label}
-                  </p>
-                )
-              )}
-            </div>
+        <CommandList className="max-h-96">
+          <CommandEmpty>
+            <Empty className="py-8 md:py-8">
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <MagnifyingGlassIcon />
+                </EmptyMedia>
+                <EmptyTitle>No results</EmptyTitle>
+                <EmptyDescription>
+                  Nothing matches &ldquo;{search}&rdquo;.
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
+          </CommandEmpty>
+          {sections.map(
+            ([group, groupHits]) =>
+              groupHits.length > 0 && (
+                <CommandGroup key={group} heading={group}>
+                  {groupHits.map((h) => {
+                    const Icon = h.heading ? HashtagIcon : DocumentTextIcon
+                    return (
+                      <CommandItem
+                        key={h.id}
+                        value={h.id}
+                        onSelect={() => {
+                          router.push(h.url)
+                          onOpenChange(false)
+                        }}
+                      >
+                        {!slugOf(h.url) && (
+                          <Icon className="text-muted-foreground" />
+                        )}
+                        <span className="truncate">{h.label}</span>
+                      </CommandItem>
+                    )
+                  })}
+                </CommandGroup>
+              )
           )}
+        </CommandList>
+        {!empty && (
+          <CommandPreview className="h-80">
+            {(value) => <Preview hit={hits.get(value)} />}
+          </CommandPreview>
+        )}
+        <div className="col-span-full -mx-1.5 mt-1.5 -mb-1.5 hidden items-center gap-4 bg-muted/50 marble-fine px-3 py-2 text-xs text-muted-foreground inset-shadow-seam-y sm:flex">
+          <span className="flex items-center gap-1.5">
+            <Kbd>↑</Kbd>
+            <Kbd>↓</Kbd>
+            Navigate
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Kbd>↵</Kbd>
+            Open
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Kbd>esc</Kbd>
+            Close
+          </span>
         </div>
       </Command>
     </CommandDialog>
+  )
+}
+
+function Preview({ hit }: { hit?: Hit }) {
+  if (!hit) return null
+  const page = componentPage(slugOf(hit.url) ?? "")
+  if (!page)
+    return (
+      <p className="m-auto max-w-xs p-6 text-center text-sm text-muted-foreground">
+        {hit.label}
+      </p>
+    )
+  return (
+    <>
+      <div inert className="min-h-0 flex-1 p-6">
+        <Fit key={page.slug}>
+          <Suspense>
+            <Example slug={page.examples[0]} />
+          </Suspense>
+        </Fit>
+      </div>
+      <div className="bg-card px-4 py-3 inset-shadow-seam-y">
+        <p className="font-medium">{page.title}</p>
+        <p className="line-clamp-1 text-sm text-muted-foreground">
+          {page.description}
+        </p>
+      </div>
+    </>
   )
 }
