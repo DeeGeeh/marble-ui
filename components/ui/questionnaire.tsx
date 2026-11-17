@@ -5,6 +5,8 @@ import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionn
 import { cn } from "@/lib/utils"
 
 import { buttonVariants, type Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Kbd } from "@/components/ui/kbd"
 import { CheckIcon } from "@heroicons/react/24/outline"
 
 function Questionnaire({
@@ -14,7 +16,10 @@ function Questionnaire({
   return (
     <QuestionnairePrimitive.Root
       data-slot="questionnaire"
-      className={cn("flex w-full min-w-0 flex-col gap-4", className)}
+      className={cn(
+        "group/questionnaire flex w-full min-w-0 flex-col gap-4",
+        className
+      )}
       {...props}
     />
   )
@@ -89,7 +94,7 @@ function QuestionnaireChoices({
     <QuestionnairePrimitive.Choices
       data-slot="questionnaire-choices"
       className={cn(
-        "group/questionnaire-choices grid min-w-0 gap-2",
+        "group/questionnaire-choices grid min-w-0 gap-1 rounded-xl bg-muted p-1 shadow-well transition-shadow duration-150 in-data-invalid:ring-3 in-data-invalid:ring-destructive/20 in-data-invalid:motion-safe:animate-jiggle dark:in-data-invalid:ring-destructive/40",
         className
       )}
       {...props}
@@ -106,7 +111,7 @@ function QuestionnaireChoice({
     <QuestionnairePrimitive.Choice
       data-slot="questionnaire-choice"
       className={cn(
-        "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border border-input bg-transparent px-3 py-2.5 text-start text-sm transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-ring/50 data-invalid:border-destructive dark:bg-input/20 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted",
+        "group/questionnaire-choice relative flex min-h-10 cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-start text-sm font-medium text-foreground/70 transition-[background-color,box-shadow,color,translate] duration-150 ease-out outline-none select-none hover:bg-card/50 hover:text-foreground has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-ring/50 data-checked:bg-card data-checked:gloss-sheen data-checked:text-primary-text data-checked:shadow-stone motion-safe:data-checked:-translate-y-px motion-safe:data-checked:active:translate-y-0",
         "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
@@ -119,15 +124,15 @@ function QuestionnaireChoice({
       <span
         aria-hidden="true"
         data-slot="questionnaire-choice-indicator"
-        className="pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-[4px] border border-input group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground dark:bg-input/30 dark:group-data-checked/questionnaire-choice:bg-primary"
+        className="pointer-events-none relative flex size-4.5 shrink-0 items-center justify-center rounded-md border border-input bg-card shadow-well transition-[background-color,border-color,box-shadow] duration-150 group-data-invalid/questionnaire-choice:border-destructive group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground group-data-checked/questionnaire-choice:shadow-stone"
       >
         <span
           data-slot="questionnaire-choice-indicator-dot"
-          className="hidden size-2 rounded-full bg-primary-foreground group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
+          className="hidden size-1.5 rounded-full bg-primary-foreground group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
         />
         <CheckIcon
           data-slot="questionnaire-choice-indicator-check"
-          className="hidden size-3.5 group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
+          className="hidden size-3 group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
         />
       </span>
       <QuestionnairePrimitive.ChoiceLabel
@@ -138,7 +143,7 @@ function QuestionnaireChoice({
       </QuestionnairePrimitive.ChoiceLabel>
       <QuestionnairePrimitive.ChoiceShortcut
         data-slot="questionnaire-choice-shortcut"
-        className="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-md border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
+        render={<Kbd className="-my-0.5 ms-auto shrink-0 [&[hidden]]:hidden" />}
       />
     </QuestionnairePrimitive.Choice>
   )
@@ -162,20 +167,11 @@ function QuestionnaireInput({
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Input>) {
   return (
-    <div
-      data-slot="questionnaire-input-wrapper"
-      className="group/questionnaire-input relative w-full min-w-0"
-    >
-      <QuestionnairePrimitive.Input
-        data-slot="questionnaire-input"
-        className={cn(
-          "h-8 min-h-11 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-[color,box-shadow,background-color] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 sm:min-h-0 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
-          "selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground",
-          className
-        )}
-        {...props}
-      />
-    </div>
+    <QuestionnairePrimitive.Input
+      data-slot="questionnaire-input"
+      render={<Input className={cn("h-10 aria-invalid:ring-0", className)} />}
+      {...props}
+    />
   )
 }
 
@@ -186,7 +182,7 @@ function QuestionnaireError({
   return (
     <QuestionnairePrimitive.Error
       data-slot="questionnaire-error"
-      className={cn("mt-2 text-sm text-destructive", className)}
+      className={cn("sr-only", className)}
       {...props}
     />
   )
@@ -258,6 +254,11 @@ function QuestionnaireSkip({
   )
 }
 
+// Looks disabled while the active question is required and unanswered; a
+// keyboard attempt still validates, so the error state can show.
+const blocked =
+  "group-has-[[data-slot=questionnaire-item][data-active][data-required][data-status=unanswered]]/questionnaire:pointer-events-none group-has-[[data-slot=questionnaire-item][data-active][data-required][data-status=unanswered]]/questionnaire:opacity-50"
+
 function QuestionnaireNext({
   children,
   className,
@@ -274,6 +275,7 @@ function QuestionnaireNext({
       className={cn(
         buttonVariants({ size, variant }),
         "col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0",
+        blocked,
         className
       )}
       {...props}
@@ -299,6 +301,7 @@ function QuestionnaireSubmit({
       className={cn(
         buttonVariants({ size, variant }),
         "col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0",
+        blocked,
         className
       )}
       {...props}

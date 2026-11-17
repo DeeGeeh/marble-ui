@@ -15,6 +15,19 @@
   --animate-spinner-morph: spinner-morph 2.8s infinite;
   --animate-skeleton-sweep: skeleton-sweep 1.8s ease-in-out infinite;
   --animate-skeleton-reveal: skeleton-reveal 0.3s var(--ease-drawer);
+  --animate-jiggle: jiggle 0.36s var(--ease-out);
+
+  @keyframes jiggle {
+    20% {
+      translate: -3px 0;
+    }
+    45% {
+      translate: 3px 0;
+    }
+    70% {
+      translate: -1.5px 0;
+    }
+  }
 
   @keyframes skeleton-sweep {
     0% {
