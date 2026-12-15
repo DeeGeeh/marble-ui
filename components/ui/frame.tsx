@@ -30,7 +30,10 @@ function FrameHeader({ className, ...props }: React.ComponentProps<"header">) {
   return (
     <header
       data-slot="frame-header"
-      className={cn("flex flex-col gap-0.5 px-4 pt-3 pb-2 engraved", className)}
+      className={cn(
+        "flex flex-col gap-0.5 px-4 pt-3 pb-2 mix-blend-multiply engraved dark:mix-blend-plus-lighter",
+        className
+      )}
       {...props}
     />
   )
@@ -66,7 +69,10 @@ function FrameFooter({ className, ...props }: React.ComponentProps<"footer">) {
   return (
     <footer
       data-slot="frame-footer"
-      className={cn("px-4 pt-2 pb-3 text-sm text-muted-foreground", className)}
+      className={cn(
+        "px-4 pt-2 pb-3 text-sm text-muted-foreground mix-blend-multiply dark:mix-blend-plus-lighter",
+        className
+      )}
       {...props}
     />
   )

@@ -153,15 +153,21 @@ export function SearchDialog({ open, onOpenChange }: SharedProps) {
           <span className="flex items-center gap-1.5">
             <Kbd>↑</Kbd>
             <Kbd>↓</Kbd>
-            Navigate
+            <span className="mix-blend-multiply dark:mix-blend-plus-lighter">
+              Navigate
+            </span>
           </span>
           <span className="flex items-center gap-1.5">
             <Kbd>↵</Kbd>
-            Open
+            <span className="mix-blend-multiply dark:mix-blend-plus-lighter">
+              Open
+            </span>
           </span>
           <span className="flex items-center gap-1.5">
             <Kbd>esc</Kbd>
-            Close
+            <span className="mix-blend-multiply dark:mix-blend-plus-lighter">
+              Close
+            </span>
           </span>
         </div>
       </Command>
