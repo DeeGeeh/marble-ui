@@ -311,6 +311,11 @@ function DataTable<TData extends RowData>({
                       >
                         {isEditing ? (
                           <CellEditor
+                            label={
+                              typeof cell.column.columnDef.header === "string"
+                                ? cell.column.columnDef.header
+                                : cell.column.id
+                            }
                             meta={cell.column.columnDef.meta}
                             value={editing.draft}
                             onChange={(draft) =>
@@ -350,18 +355,11 @@ function HeaderCell<TData extends RowData>({
   header: Header<Features, TData, unknown>
 }) {
   const pinned = Boolean(header.column.getIsPinned())
-  const {
-    setNodeRef,
-    attributes,
-    listeners,
-    transform,
-    transition,
-    isDragging,
-  } = useSortable({ id: header.column.id, disabled: pinned })
+  const { setNodeRef, listeners, transform, transition, isDragging } =
+    useSortable({ id: header.column.id, disabled: pinned })
   return (
     <th
       ref={setNodeRef}
-      {...attributes}
       {...listeners}
       style={{
         width: header.getSize(),
@@ -396,11 +394,13 @@ function HeaderCell<TData extends RowData>({
 }
 
 function CellEditor({
+  label,
   meta,
   value,
   onChange,
   onCommit,
 }: {
+  label: string
   meta: DataTableColumnMeta | undefined
   value: string
   onChange: (value: string) => void
@@ -411,6 +411,7 @@ function CellEditor({
   if (meta?.editor === "select") {
     return (
       <select
+        aria-label={label}
         autoFocus
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -425,6 +426,7 @@ function CellEditor({
   }
   return (
     <input
+      aria-label={label}
       autoFocus
       type={
         meta?.editor === "number"
