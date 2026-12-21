@@ -11,6 +11,7 @@ const eslintConfig = defineConfig([
     plugins: { shadcn },
     rules: {
       "shadcn/no-unknown-classes": "error",
+      "shadcn/no-raw-colors": "error",
       "no-restricted-imports": [
         "error",
         {
@@ -28,7 +29,6 @@ const eslintConfig = defineConfig([
   {
     files: ["app/**/*.{ts,tsx}", "examples/**/*.{ts,tsx}"],
     rules: {
-      "shadcn/no-raw-colors": "error",
       "shadcn/no-arbitrary-values": "error",
       "shadcn/no-restyle": [
         "error",
