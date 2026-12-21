@@ -6,11 +6,9 @@ Docs and live demos: https://marble-ui.vercel.app
 
 ## Install
 
-In a Next.js app with Tailwind v4:
+In a Next.js app with Tailwind v4 and shadcn set up:
 
 ```sh
-npx shadcn@latest init --base base
-
 # everything: theme and every component
 npx shadcn@latest add DeeGeeh/marble-ui/marble-kit
 
@@ -18,9 +16,7 @@ npx shadcn@latest add DeeGeeh/marble-ui/marble-kit
 npx shadcn@latest add DeeGeeh/marble-ui/marble-theme DeeGeeh/marble-ui/button
 ```
 
-The kit and the theme replace the colours `shadcn init` wrote with Marble's tokens, materials and motion, and ask before overwriting; pass `--yes` to skip the prompt. A component added on its own only adds the tokens you don't have yet. Then load Geist, Geist Mono and Bricolage Grotesque as `--font-sans`, `--font-mono` and `--font-display`, with the app wrapped in `<ThemeProvider>`, `<TooltipProvider>` and `<Toaster>` (see `app/layout.tsx`).
-
-Building with an agent? Point it at https://marble-ui.vercel.app/llms.txt.
+The kit and the theme replace the colours `shadcn init` wrote with Marble's tokens, materials and motion, and ask before overwriting; pass `--yes` to skip the prompt. A component added on its own only adds the tokens you don't have yet. Then load Geist, Geist Mono and Bricolage Grotesque as `--font-sans`, `--font-mono` and `--font-display`, with the app wrapped in `<ThemeProvider>` (see `app/layout.tsx`).
 
 Works in monorepos too: components land wherever the `ui` alias in `components.json` points.
 

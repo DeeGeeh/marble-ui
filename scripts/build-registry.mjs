@@ -126,7 +126,7 @@ const items = [
     files: [
       { path: "components/theme-provider.tsx", type: "registry:component" },
     ],
-    docs: "Load Geist, Geist Mono and Bricolage Grotesque as --font-sans, --font-mono and --font-display, and wrap the app in <ThemeProvider>, <TooltipProvider> and <Toaster>. Agents: read https://marble-ui.vercel.app/llms.txt first.",
+    docs: "Load Geist, Geist Mono and Bricolage Grotesque as --font-sans, --font-mono and --font-display, and wrap the app in <ThemeProvider>.",
   },
   {
     name: "use-mobile",

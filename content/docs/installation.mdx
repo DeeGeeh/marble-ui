@@ -8,9 +8,9 @@ description: Add Marble UI to a Next.js app with Tailwind v4 and shadcn.
 
 ### Set up shadcn
 
-In a Next.js app with Tailwind v4, initialise shadcn on Base UI if you haven't yet. Marble is built on Base UI, so `--base base` also skips the component library prompt.
+In a Next.js app with Tailwind v4, initialise shadcn if you haven't yet.
 
-<InstallCommand args="init --base base" />
+<InstallCommand args="init" />
 
 </Step>
 <Step>
@@ -24,15 +24,13 @@ Install everything at once. The kit replaces the defaults `shadcn init` wrote wi
 </Step>
 <Step>
 
-### Fonts and providers
+### Fonts and theme provider
 
-Load Geist, Geist Mono and Bricolage Grotesque as `--font-sans`, `--font-mono` and `--font-display`. Wrap the app in `ThemeProvider` (press <kbd>D</kbd> to toggle dark mode), `TooltipProvider` (buttons with `tooltip` or `disabledReason` need it) and `Toaster` (for `toast.add()`).
+Load Geist, Geist Mono and Bricolage Grotesque as `--font-sans`, `--font-mono` and `--font-display`, and wrap the app in `ThemeProvider` (press <kbd>D</kbd> to toggle dark mode).
 
 ```tsx title="app/layout.tsx"
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
-import { Toaster } from "@/components/ui/toast"
-import { TooltipProvider } from "@/components/ui/tooltip"
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans" })
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
@@ -42,11 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}>
       <body>
-        <ThemeProvider>
-          <TooltipProvider>
-            <Toaster>{children}</Toaster>
-          </TooltipProvider>
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   )
@@ -55,7 +49,3 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 </Step>
 </Steps>
-
-## Building with an agent
-
-Point it at [`/llms.txt`](/llms.txt): every page, every component with its example source, and the [design language](/.well-known/agent-skills/marble-design-language/SKILL.md) skill.
