@@ -3,6 +3,8 @@ export const site = {
   tagline: "Base UI components in a marble, glossy, chunky finish.",
   repo: "https://github.com/DeeGeeh/marble-ui",
   github: "DeeGeeh/marble-ui",
+  url: "https://marble-ui.vercel.app",
+  raw: "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master",
   registry:
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r",
 }
