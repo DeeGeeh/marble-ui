@@ -101,7 +101,6 @@ function ChartContainer({
               surfaceScale="2"
               specularConstant="0.45"
               specularExponent="30"
-              // eslint-disable-next-line shadcn/no-raw-colors -- the sheen is white light in both themes
               lightingColor="white"
               result="spec"
             >
