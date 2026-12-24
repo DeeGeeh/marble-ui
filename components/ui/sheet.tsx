@@ -5,6 +5,7 @@ import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/ui/button"
+import { ScrollArea } from "@/components/ui/scroll-area"
 import { XMarkIcon } from "@heroicons/react/24/outline"
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
@@ -28,7 +29,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
     <SheetPrimitive.Backdrop
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-overlay bg-scrim transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs",
+        "fixed inset-0 z-overlay bg-scrim transition-opacity duration-300 ease-drawer data-ending-style:opacity-0 data-ending-style:duration-200 data-ending-style:ease-out data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs",
         className
       )}
       {...props}
@@ -53,7 +54,11 @@ function SheetContent({
         data-slot="sheet-content"
         data-side={side}
         className={cn(
-          "rim fixed z-overlay flex flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition duration-200 ease-drawer data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem] data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm",
+          "rim fixed z-overlay flex w-[calc(100%-1rem)] max-w-sm flex-col overflow-hidden rounded-2xl bg-popover marble text-sm text-popover-foreground shadow-lg transition-[translate,opacity] duration-300 ease-drawer outline-none data-ending-style:duration-200 data-ending-style:ease-out motion-reduce:data-ending-style:opacity-0 motion-reduce:data-starting-style:opacity-0",
+          "data-[side=right]:inset-y-2 data-[side=right]:right-2 data-[side=right]:data-ending-style:translate-x-[calc(100%+0.5rem)] data-[side=right]:data-starting-style:translate-x-[calc(100%+0.5rem)]",
+          "data-[side=left]:inset-y-2 data-[side=left]:left-2 data-[side=left]:data-ending-style:-translate-x-[calc(100%+0.5rem)] data-[side=left]:data-starting-style:-translate-x-[calc(100%+0.5rem)]",
+          "data-[side=top]:inset-x-2 data-[side=top]:top-2 data-[side=top]:max-h-[calc(100%-1rem)] data-[side=top]:w-auto data-[side=top]:max-w-none data-[side=top]:data-ending-style:-translate-y-[calc(100%+0.5rem)] data-[side=top]:data-starting-style:-translate-y-[calc(100%+0.5rem)]",
+          "data-[side=bottom]:inset-x-2 data-[side=bottom]:bottom-2 data-[side=bottom]:max-h-[calc(100%-1rem)] data-[side=bottom]:w-auto data-[side=bottom]:max-w-none data-[side=bottom]:data-ending-style:translate-y-[calc(100%+0.5rem)] data-[side=bottom]:data-starting-style:translate-y-[calc(100%+0.5rem)]",
           className
         )}
         {...props}
@@ -65,7 +70,7 @@ function SheetContent({
             render={
               <Button
                 variant="ghost"
-                className="absolute top-3 right-3"
+                className="absolute top-3 right-3 hover:shadow-chip"
                 size="icon-sm"
               />
             }
@@ -83,9 +88,25 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn("flex flex-col gap-0.5 p-4", className)}
+      className={cn("flex flex-col gap-0.5 p-4 pr-12", className)}
       {...props}
     />
+  )
+}
+
+function SheetBody({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof ScrollArea>) {
+  return (
+    <ScrollArea
+      data-slot="sheet-body"
+      className={cn("min-h-0 flex-1", className)}
+      {...props}
+    >
+      <div className="px-4 pb-4">{children}</div>
+    </ScrollArea>
   )
 }
 
@@ -93,7 +114,10 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("mt-auto flex flex-col gap-2 p-4", className)}
+      className={cn(
+        "mt-auto flex flex-col-reverse gap-2 bg-muted/50 marble-fine p-4 inset-shadow-seam-y sm:flex-row sm:justify-end",
+        className
+      )}
       {...props}
     />
   )
@@ -131,6 +155,7 @@ export {
   SheetClose,
   SheetContent,
   SheetHeader,
+  SheetBody,
   SheetFooter,
   SheetTitle,
   SheetDescription,

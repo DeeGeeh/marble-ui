@@ -1550,7 +1550,8 @@
       ],
       "registryDependencies": [
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/marble-theme.json",
-        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/button.json"
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/button.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/scroll-area.json"
       ],
       "files": [
         {
