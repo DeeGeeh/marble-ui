@@ -23,6 +23,7 @@
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/chart.json",
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/checkbox-group.json",
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/checkbox.json",
+    "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/cited-answer.json",
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/code-block.json",
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/collapsible.json",
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/combobox.json",
@@ -76,9 +77,9 @@
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/toast.json",
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/toggle-group.json",
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/toggle.json",
+    "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/tool-call.json",
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/toolbar.json",
-    "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/tooltip.json",
-    "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/trace.json"
+    "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/tooltip.json"
   ],
   "type": "registry:style"
 }

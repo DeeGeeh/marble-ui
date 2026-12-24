@@ -213,7 +213,16 @@ const byGroup: Record<ComponentPage["group"], Entry[]> = {
     ["message", "Message", "One chat message: avatar, content and footer."],
     ["bubble", "Bubble", "Chat bubbles in every variant."],
     ["marker", "Marker", "Inline events and separators in a thread."],
-    ["trace", "Trace", "What an agent did, step by step."],
+    [
+      "tool-call",
+      "Tool Call",
+      "What an agent is doing, one line per tool, with the details inside.",
+    ],
+    [
+      "cited-answer",
+      "Cited Answer",
+      "An answer wired to the passages that back it up.",
+    ],
     [
       "approval-card",
       "Approval Card",

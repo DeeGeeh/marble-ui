@@ -24,6 +24,7 @@ export const examples: Record<
   carousel: () => import("./carousel"),
   checkbox: () => import("./checkbox"),
   "checkbox-group": () => import("./checkbox-group"),
+  "cited-answer": () => import("./cited-answer"),
   "code-block": () => import("./code-block"),
   collapsible: () => import("./collapsible"),
   combobox: () => import("./combobox"),
@@ -79,7 +80,7 @@ export const examples: Record<
   toast: () => import("./toast"),
   toggle: () => import("./toggle"),
   "toggle-group": () => import("./toggle-group"),
+  "tool-call": () => import("./tool-call"),
   toolbar: () => import("./toolbar"),
   tooltip: () => import("./tooltip"),
-  trace: () => import("./trace"),
 }
