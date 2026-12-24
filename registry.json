@@ -492,6 +492,29 @@
       ]
     },
     {
+      "name": "approval-card",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "usehooks-ts@^3.1.1",
+        "@heroicons/react@^2.2.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/marble-theme.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/badge.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/button.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/checkbox.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/approval-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/approval-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "aspect-ratio",
       "type": "registry:ui",
       "dependencies": [],
@@ -1774,6 +1797,7 @@
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/accordion.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/alert-dialog.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/alert.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/approval-card.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/aspect-ratio.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/attachment.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/autocomplete.json",

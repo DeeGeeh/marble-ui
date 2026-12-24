@@ -7,6 +7,7 @@ export const examples: Record<
   accordion: () => import("./accordion"),
   alert: () => import("./alert"),
   "alert-dialog": () => import("./alert-dialog"),
+  "approval-card": () => import("./approval-card"),
   "area-chart": () => import("./area-chart"),
   "aspect-ratio": () => import("./aspect-ratio"),
   attachment: () => import("./attachment"),

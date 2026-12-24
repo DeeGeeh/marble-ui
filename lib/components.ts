@@ -215,6 +215,11 @@ const byGroup: Record<ComponentPage["group"], Entry[]> = {
     ["marker", "Marker", "Inline events and separators in a thread."],
     ["trace", "Trace", "What an agent did, step by step."],
     [
+      "approval-card",
+      "Approval Card",
+      "An agent asks before it acts, then settles into one line.",
+    ],
+    [
       "inline-diff",
       "Inline Diff",
       "Review a rewrite in place, one edit at a time or all at once.",
