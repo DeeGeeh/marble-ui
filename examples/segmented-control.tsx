@@ -1,7 +1,7 @@
 "use client"
 
-import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
-import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
+import { Radio as RadioPrimitive } from "@base-ui/react/radio"
+import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import {
   SegmentedControl,
   SegmentedControlItem,
@@ -9,11 +9,13 @@ import {
 
 export default function SegmentedControlExample() {
   return (
-    <SegmentedControl render={<ToggleGroupPrimitive defaultValue={["week"]} />}>
+    <SegmentedControl
+      render={<RadioGroupPrimitive aria-label="Range" defaultValue="week" />}
+    >
       {["Day", "Week", "Month"].map((label) => (
         <SegmentedControlItem
           key={label}
-          render={<TogglePrimitive value={label.toLowerCase()} />}
+          render={<RadioPrimitive.Root value={label.toLowerCase()} />}
         >
           {label}
         </SegmentedControlItem>
