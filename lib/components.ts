@@ -214,6 +214,11 @@ const byGroup: Record<ComponentPage["group"], Entry[]> = {
     ["bubble", "Bubble", "Chat bubbles in every variant."],
     ["marker", "Marker", "Inline events and separators in a thread."],
     ["trace", "Trace", "What an agent did, step by step."],
+    [
+      "inline-diff",
+      "Inline Diff",
+      "Review a rewrite in place, one edit at a time or all at once.",
+    ],
     ["attachment", "Attachment", "Files attached to a message."],
     [
       "message-scroller",

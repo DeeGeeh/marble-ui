@@ -39,6 +39,7 @@ export const examples: Record<
   form: () => import("./form"),
   frame: () => import("./frame"),
   "hover-card": () => import("./hover-card"),
+  "inline-diff": () => import("./inline-diff"),
   input: () => import("./input"),
   "input-group": () => import("./input-group"),
   "input-otp": () => import("./input-otp"),
