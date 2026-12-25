@@ -11,11 +11,11 @@ import { Simppa } from "@/components/simppa/simppa"
 
 const showcase = [
   "button",
-  "segmented-control",
-  "number-field",
+  "date-range-picker",
+  "chat-composer",
   "toggle-group",
   "area-chart",
-  "switch",
+  "inline-diff",
 ]
 
 export default async function Home() {
