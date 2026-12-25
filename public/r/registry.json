@@ -46,6 +46,7 @@
           "animate-skeleton-sweep": "skeleton-sweep 1.8s ease-in-out infinite",
           "animate-skeleton-reveal": "skeleton-reveal 0.3s var(--ease-drawer)",
           "animate-jiggle": "jiggle 0.36s var(--ease-out)",
+          "animate-voice": "voice 1.2s ease-in-out infinite",
           "animate-month-from-left": "month-from-left 0.22s var(--ease-out)",
           "animate-month-from-right": "month-from-right 0.22s var(--ease-out)",
           "animate-month-away": "month-away 0.22s var(--ease-out) forwards",
@@ -197,6 +198,12 @@
         }
       },
       "css": {
+        "@keyframes voice": {
+          "50%": {
+            "scale": "1 0.9",
+            "opacity": "1"
+          }
+        },
         "@keyframes month-from-left": {
           "from": {
             "opacity": "0",
@@ -765,6 +772,29 @@
           "path": "components/ui/chart.tsx",
           "type": "registry:ui",
           "target": "@ui/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-composer",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion@^14.14.0",
+        "react-speech-recognition@^4.0.1",
+        "usehooks-ts@^3.1.1",
+        "@heroicons/react@^2.2.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/marble-theme.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/attachment.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/button.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/chat-composer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chat-composer.tsx"
         }
       ]
     },
@@ -1902,6 +1932,7 @@
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/card.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/carousel.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/chart.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/chat-composer.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/checkbox-group.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/checkbox.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/cited-answer.json",

@@ -22,6 +22,7 @@ export const examples: Record<
   calendar: () => import("./calendar"),
   card: () => import("./card"),
   carousel: () => import("./carousel"),
+  "chat-composer": () => import("./chat-composer"),
   checkbox: () => import("./checkbox"),
   "checkbox-group": () => import("./checkbox-group"),
   "cited-answer": () => import("./cited-answer"),

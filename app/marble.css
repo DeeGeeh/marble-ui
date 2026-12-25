@@ -16,10 +16,17 @@
   --animate-skeleton-sweep: skeleton-sweep 1.8s ease-in-out infinite;
   --animate-skeleton-reveal: skeleton-reveal 0.3s var(--ease-drawer);
   --animate-jiggle: jiggle 0.36s var(--ease-out);
+  --animate-voice: voice 1.2s ease-in-out infinite;
   --animate-month-from-left: month-from-left 0.22s var(--ease-out);
   --animate-month-from-right: month-from-right 0.22s var(--ease-out);
   --animate-month-away: month-away 0.22s var(--ease-out) forwards;
 
+  @keyframes voice {
+    50% {
+      scale: 1 0.9;
+      opacity: 1;
+    }
+  }
   @keyframes month-from-left {
     from {
       opacity: 0;
