@@ -173,7 +173,7 @@ function CitedAnswer({
       <div className="mb-3 flex items-center gap-2 text-muted-foreground">
         <span aria-hidden="true" className="flex -space-x-1">
           {sources.map((source) => (
-            <Glyph key={source.id} source={source} />
+            <SourceGlyph key={source.id} source={source} />
           ))}
         </span>
         {sources.length} {sources.length === 1 ? "source" : "sources"}
@@ -236,7 +236,7 @@ function CitedAnswer({
               aria-label={`Source ${i + 1}: ${source.site}, ${source.title}`}
               className="relative flex h-8 max-w-full cursor-pointer items-center gap-1.5 rounded-lg pr-2.5 pl-1.5 text-muted-foreground transition-[opacity,background-color,box-shadow,color,translate] duration-150 ease-out outline-none after:absolute after:-inset-0.75 focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px aria-expanded:bg-muted aria-expanded:text-foreground aria-expanded:shadow-well data-dim:opacity-50 data-lit:bg-muted data-lit:text-foreground"
             >
-              <Glyph source={source} />
+              <SourceGlyph source={source} />
               <span className="truncate">{source.site}</span>
               <span className="text-xs tabular-nums opacity-60">{i + 1}</span>
             </button>
@@ -297,7 +297,7 @@ function Preview({
     <div ref={ref} className="scroll-my-6 pt-3">
       <div className="rounded-lg bg-muted p-3 shadow-well">
         <div className="flex items-center gap-2 text-muted-foreground">
-          <Glyph source={source} />
+          <SourceGlyph source={source} />
           <span className="min-w-0 flex-1 truncate">
             {site}
             {date && ` · ${date}`}
@@ -349,7 +349,7 @@ function Preview({
   )
 }
 
-function Glyph({ source }: { source: CitedSource }) {
+function SourceGlyph({ source }: { source: CitedSource }) {
   return (
     <span
       aria-hidden="true"
@@ -360,4 +360,4 @@ function Glyph({ source }: { source: CitedSource }) {
   )
 }
 
-export { CitedAnswer, type CitedSegment, type CitedSource }
+export { CitedAnswer, SourceGlyph, type CitedSegment, type CitedSource }

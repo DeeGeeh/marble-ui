@@ -229,6 +229,11 @@ const byGroup: Record<ComponentPage["group"], Entry[]> = {
       "A pill that rolls through what the agent is doing.",
     ],
     [
+      "ai-answer",
+      "AI Answer",
+      "A streamed answer with its sources, follow-ups and feedback.",
+    ],
+    [
       "tool-call",
       "Tool Call",
       "What an agent is doing, one line per tool, with the details inside.",

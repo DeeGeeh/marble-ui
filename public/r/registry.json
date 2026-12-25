@@ -484,6 +484,35 @@
       ]
     },
     {
+      "name": "ai-answer",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-dom@19.3.1",
+        "@base-ui/react@^1.9.0",
+        "react-markdown@^10.1.0",
+        "remark-gfm@^4.0.1",
+        "remend@^1.5.3",
+        "@heroicons/react@^2.2.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/marble-theme.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/button.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/cited-answer.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/code-block.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/popover.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/table.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/thinking-loader.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ai-answer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-answer.tsx"
+        }
+      ]
+    },
+    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "dependencies": [
@@ -1916,6 +1945,7 @@
       "description": "The whole kit: theme and every component.",
       "registryDependencies": [
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/accordion.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/ai-answer.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/alert-dialog.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/alert.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/approval-card.json",

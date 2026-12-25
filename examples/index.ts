@@ -5,6 +5,7 @@ export const examples: Record<
   () => Promise<{ default: ComponentType }>
 > = {
   accordion: () => import("./accordion"),
+  "ai-answer": () => import("./ai-answer"),
   alert: () => import("./alert"),
   "alert-dialog": () => import("./alert-dialog"),
   "approval-card": () => import("./approval-card"),

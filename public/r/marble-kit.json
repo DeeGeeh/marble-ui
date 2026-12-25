@@ -5,6 +5,7 @@
   "description": "The whole kit: theme and every component.",
   "registryDependencies": [
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/accordion.json",
+    "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/ai-answer.json",
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/alert-dialog.json",
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/alert.json",
     "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/approval-card.json",
