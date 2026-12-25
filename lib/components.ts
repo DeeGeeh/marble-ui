@@ -107,6 +107,11 @@ const byGroup: Record<ComponentPage["group"], Entry[]> = {
       { install: ["popover", "calendar", "button"] },
     ],
     [
+      "date-range-picker",
+      "Date Range Picker",
+      "Two months, quick presets and a range to compare with.",
+    ],
+    [
       "questionnaire",
       "Questionnaire",
       "A step-by-step set of questions with progress.",

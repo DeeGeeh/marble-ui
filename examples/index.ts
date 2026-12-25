@@ -33,6 +33,7 @@ export const examples: Record<
   "context-menu": () => import("./context-menu"),
   "data-table": () => import("./data-table"),
   "date-picker": () => import("./date-picker"),
+  "date-range-picker": () => import("./date-range-picker"),
   dialog: () => import("./dialog"),
   drawer: () => import("./drawer"),
   "dropdown-menu": () => import("./dropdown-menu"),

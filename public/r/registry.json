@@ -46,6 +46,9 @@
           "animate-skeleton-sweep": "skeleton-sweep 1.8s ease-in-out infinite",
           "animate-skeleton-reveal": "skeleton-reveal 0.3s var(--ease-drawer)",
           "animate-jiggle": "jiggle 0.36s var(--ease-out)",
+          "animate-month-from-left": "month-from-left 0.22s var(--ease-out)",
+          "animate-month-from-right": "month-from-right 0.22s var(--ease-out)",
+          "animate-month-away": "month-away 0.22s var(--ease-out) forwards",
           "font-heading": "var(--font-display)",
           "font-sans": "var(--font-sans)",
           "color-sidebar-ring": "var(--sidebar-ring)",
@@ -194,6 +197,23 @@
         }
       },
       "css": {
+        "@keyframes month-from-left": {
+          "from": {
+            "opacity": "0",
+            "translate": "-1.5rem 0"
+          }
+        },
+        "@keyframes month-from-right": {
+          "from": {
+            "opacity": "0",
+            "translate": "1.5rem 0"
+          }
+        },
+        "@keyframes month-away": {
+          "to": {
+            "opacity": "0"
+          }
+        },
         "@keyframes jiggle": {
           "20%": {
             "translate": "-3px 0"
@@ -917,6 +937,31 @@
           "path": "components/ui/data-table.tsx",
           "type": "registry:ui",
           "target": "@ui/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "date-fns@^4.4.0",
+        "react-day-picker@^10.0.2",
+        "usehooks-ts@^3.1.1",
+        "@heroicons/react@^2.2.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/marble-theme.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/button.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/calendar.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/popover.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/segmented-control.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date-range-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-range-picker.tsx"
         }
       ]
     },
@@ -1866,6 +1911,7 @@
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/command.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/context-menu.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/data-table.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/date-range-picker.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/dialog.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/direction.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/drawer.json",
