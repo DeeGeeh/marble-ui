@@ -418,6 +418,12 @@
   ::-webkit-scrollbar-corner {
     background: transparent;
   }
+  /* iOS zooms the page into any field under 16px, and stays zoomed after. */
+  @media (pointer: coarse) {
+    :is(input, textarea, select):not([data-input-otp]) {
+      font-size: max(16px, 1em) !important;
+    }
+  }
   /* Heroicons outline is drawn for 24px; at the kit's 16px a 1.5 stroke
      lands at 1px and smears. 2 keeps it ~1.33px and crisp. */
   [data-slot="icon"][stroke] {

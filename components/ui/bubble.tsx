@@ -20,19 +20,19 @@ const bubbleVariants = cva(
     variants: {
       variant: {
         default:
-          "drop-shadow-chip [--bubble-bg:var(--primary)] *:data-[slot=bubble-content]:text-primary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-primary/80",
+          "drop-shadow-chip [--bubble-bg:var(--primary)] *:data-[slot=bubble-content]:text-primary-foreground [@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-primary/80",
         secondary:
-          "drop-shadow-chip [--bubble-bg:var(--secondary)] *:data-[slot=bubble-content]:text-secondary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
+          "drop-shadow-chip [--bubble-bg:var(--secondary)] *:data-[slot=bubble-content]:text-secondary-foreground [@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
         muted:
-          "[--bubble-bg:var(--muted)] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_5%)]",
+          "[--bubble-bg:var(--muted)] [@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_5%)]",
         tinted:
-          "[--bubble-bg:oklch(from_var(--primary)_0.93_calc(c*0.4)_h)] *:data-[slot=bubble-content]:text-foreground dark:[--bubble-bg:oklch(from_var(--primary)_0.3_calc(c*0.4)_h)] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.88_calc(c*0.5)_h)] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.35_calc(c*0.5)_h)]",
+          "[--bubble-bg:oklch(from_var(--primary)_0.93_calc(c*0.4)_h)] *:data-[slot=bubble-content]:text-foreground dark:[--bubble-bg:oklch(from_var(--primary)_0.3_calc(c*0.4)_h)] [@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.88_calc(c*0.5)_h)] dark:[@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.35_calc(c*0.5)_h)]",
         outline:
-          "drop-shadow-chip [--bubble-bg:var(--card)] *:data-[slot=bubble-content]:border-transparent [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-input/30",
+          "drop-shadow-chip [--bubble-bg:var(--card)] *:data-[slot=bubble-content]:border-transparent [@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-input/30",
         ghost:
-          "border-none *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted/50",
+          "border-none *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 [@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted/50",
         destructive:
-          "[--bubble-bg:color-mix(in_oklch,var(--destructive)_10%,var(--background))] *:data-[slot=bubble-content]:text-destructive dark:[--bubble-bg:color-mix(in_oklch,var(--destructive)_20%,var(--background))] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20 dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/30",
+          "[--bubble-bg:color-mix(in_oklch,var(--destructive)_10%,var(--background))] *:data-[slot=bubble-content]:text-destructive dark:[--bubble-bg:color-mix(in_oklch,var(--destructive)_20%,var(--background))] [@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20 dark:[@media(hover:hover)]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/30",
       },
     },
     defaultVariants: {

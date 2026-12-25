@@ -55,8 +55,8 @@ function SheetContent({
         data-side={side}
         className={cn(
           "rim fixed z-overlay flex w-[calc(100%-1rem)] max-w-sm flex-col overflow-hidden rounded-2xl bg-popover marble text-sm text-popover-foreground shadow-lg transition-[translate,opacity] duration-300 ease-drawer outline-none data-ending-style:duration-200 data-ending-style:ease-out motion-reduce:data-ending-style:opacity-0 motion-reduce:data-starting-style:opacity-0",
-          "data-[side=right]:inset-y-2 data-[side=right]:right-2 data-[side=right]:data-ending-style:translate-x-[calc(100%+0.5rem)] data-[side=right]:data-starting-style:translate-x-[calc(100%+0.5rem)]",
-          "data-[side=left]:inset-y-2 data-[side=left]:left-2 data-[side=left]:data-ending-style:-translate-x-[calc(100%+0.5rem)] data-[side=left]:data-starting-style:-translate-x-[calc(100%+0.5rem)]",
+          "data-[side=right]:inset-y-2 data-[side=right]:right-2 data-[side=right]:mt-[env(safe-area-inset-top,0px)] data-[side=right]:mb-[env(safe-area-inset-bottom,0px)] data-[side=right]:data-ending-style:translate-x-[calc(100%+0.5rem)] data-[side=right]:data-starting-style:translate-x-[calc(100%+0.5rem)]",
+          "data-[side=left]:inset-y-2 data-[side=left]:left-2 data-[side=left]:mt-[env(safe-area-inset-top,0px)] data-[side=left]:mb-[env(safe-area-inset-bottom,0px)] data-[side=left]:data-ending-style:-translate-x-[calc(100%+0.5rem)] data-[side=left]:data-starting-style:-translate-x-[calc(100%+0.5rem)]",
           "data-[side=top]:inset-x-2 data-[side=top]:top-2 data-[side=top]:max-h-[calc(100%-1rem)] data-[side=top]:w-auto data-[side=top]:max-w-none data-[side=top]:data-ending-style:-translate-y-[calc(100%+0.5rem)] data-[side=top]:data-starting-style:-translate-y-[calc(100%+0.5rem)]",
           "data-[side=bottom]:inset-x-2 data-[side=bottom]:bottom-2 data-[side=bottom]:max-h-[calc(100%-1rem)] data-[side=bottom]:w-auto data-[side=bottom]:max-w-none data-[side=bottom]:data-ending-style:translate-y-[calc(100%+0.5rem)] data-[side=bottom]:data-starting-style:translate-y-[calc(100%+0.5rem)]",
           className

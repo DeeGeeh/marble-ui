@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
+  Bars2Icon,
   MagnifyingGlassIcon,
   MoonIcon,
   SunIcon,
@@ -14,6 +15,12 @@ import { useTheme } from "next-themes"
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Logo } from "@/components/site/logo"
 
@@ -42,7 +49,7 @@ export function SiteHeader() {
   const { resolvedTheme, setTheme } = useTheme()
 
   return (
-    <header className="sticky top-0 z-sticky flex h-(--site-header-height) items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-md md:px-6">
+    <header className="sticky top-0 z-sticky flex h-(--site-header-height) shrink-0 items-center gap-4 border-b bg-background/80 px-4 pt-[env(safe-area-inset-top,0px)] backdrop-blur-md md:px-6">
       <Link
         href="/"
         className="flex items-center gap-2 font-heading text-base font-bold"
@@ -101,6 +108,32 @@ export function SiteHeader() {
           <SunIcon className="dark:hidden" />
           <MoonIcon className="hidden dark:block" />
         </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Menu"
+                className="md:hidden"
+              />
+            }
+          >
+            <Bars2Icon />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="min-w-44">
+            {nav.map((item) => (
+              <DropdownMenuItem
+                key={item.href}
+                aria-current={item.match(pathname) ? "page" : undefined}
+                className="py-2.5 text-base aria-[current=page]:font-medium aria-[current=page]:text-primary-text"
+                render={<Link href={item.href} />}
+              >
+                {item.label}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   )

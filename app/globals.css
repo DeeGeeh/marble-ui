@@ -5,12 +5,16 @@
 @import "fumadocs-ui/css/preset.css";
 @import "./marble.css";
 :root {
-  --site-header-height: 3.5rem;
+  --site-header-height: calc(3.5rem + env(safe-area-inset-top, 0px));
   --fd-nav-height: var(--site-header-height);
 }
 :root,
 .dark {
   --color-fd-primary: var(--primary-text);
+}
+/* The page runs under the notch, so in landscape its content steps clear of it. */
+body {
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
 }
 @utility not-prose {
   --not-prose: 1;

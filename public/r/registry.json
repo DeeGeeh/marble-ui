@@ -383,6 +383,11 @@
           "::-webkit-scrollbar-corner": {
             "background": "transparent"
           },
+          "@media (pointer: coarse)": {
+            ":is(input, textarea, select):not([data-input-otp])": {
+              "font-size": "max(16px, 1em) !important"
+            }
+          },
           "[data-slot=\"icon\"][stroke]": {
             "stroke-width": "2"
           },

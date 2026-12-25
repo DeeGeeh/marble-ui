@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google"
 
 import { RootProvider } from "fumadocs-ui/provider/next"
@@ -19,6 +19,11 @@ const display = Bricolage_Grotesque({
 })
 
 export const metadata: Metadata = { title: "Marble UI" }
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
