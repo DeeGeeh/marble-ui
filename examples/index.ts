@@ -77,6 +77,7 @@ export const examples: Record<
   table: () => import("./table"),
   tabs: () => import("./tabs"),
   textarea: () => import("./textarea"),
+  "thinking-loader": () => import("./thinking-loader"),
   toast: () => import("./toast"),
   toggle: () => import("./toggle"),
   "toggle-group": () => import("./toggle-group"),

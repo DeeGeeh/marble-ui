@@ -214,6 +214,11 @@ const byGroup: Record<ComponentPage["group"], Entry[]> = {
     ["bubble", "Bubble", "Chat bubbles in every variant."],
     ["marker", "Marker", "Inline events and separators in a thread."],
     [
+      "thinking-loader",
+      "Thinking Loader",
+      "A pill that rolls through what the agent is doing.",
+    ],
+    [
       "tool-call",
       "Tool Call",
       "What an agent is doing, one line per tool, with the details inside.",

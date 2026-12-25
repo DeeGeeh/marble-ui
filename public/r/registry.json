@@ -1701,6 +1701,26 @@
       ]
     },
     {
+      "name": "thinking-loader",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "motion@^14.14.0",
+        "usehooks-ts@^3.1.1"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/marble-theme.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/thinking-loader.tsx",
+          "type": "registry:ui",
+          "target": "@ui/thinking-loader.tsx"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "dependencies": [
@@ -1890,6 +1910,7 @@
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/table.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/tabs.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/textarea.json",
+        "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/thinking-loader.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/toast.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/toggle-group.json",
         "https://raw.githubusercontent.com/DeeGeeh/marble-ui/master/public/r/toggle.json",
