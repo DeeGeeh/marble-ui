@@ -29,6 +29,11 @@ const nav = [
     href: "/components",
     match: (path: string) => path.startsWith("/components"),
   },
+  {
+    label: "Studio",
+    href: "/studio",
+    match: (path: string) => path.startsWith("/studio"),
+  },
 ]
 
 export function SiteHeader() {
