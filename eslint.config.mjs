@@ -11,6 +11,15 @@ const eslintConfig = defineConfig([
     plugins: { shadcn },
     rules: {
       "shadcn/no-unknown-classes": "error",
+      "no-restricted-syntax": [
+        "error",
+        {
+          // Control marks such as the radio's use a *-foreground colour and stay allowed.
+          selector: String.raw`JSXOpeningElement[selfClosing=true] Literal[value=/^(?=.*(^|\s)(size-(0\.5|1|1\.5|2|2\.5|3)|h-(1|1\.5|2|2\.5|3) w-(1|1\.5|2|2\.5|3))(\s|$))(?=.*(^|\s)rounded-full(\s|$))(?=.*(^|\s)bg-(?!\S*-foreground))/]`,
+          message:
+            "No accent dots. Show state with text, an icon or an action instead.",
+        },
+      ],
       "no-restricted-imports": [
         "error",
         {
@@ -36,6 +45,7 @@ const eslintConfig = defineConfig([
           allow: ["layout"],
           contracts: [
             { pattern: "^Spinner$", allow: ["layout", "text-*"] },
+            { pattern: "^AvatarStatus$", allow: ["layout", "text-*"] },
             { pattern: "^Skeleton$", allow: ["layout", "shape"] },
             {
               pattern: "^MessageScrollerContent$",
