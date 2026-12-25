@@ -31,6 +31,12 @@ export function ColorPicker({
       <Input
         aria-label="CSS colour"
         spellCheck={false}
+        autoCapitalize="none"
+        autoCorrect="off"
+        enterKeyHint="done"
+        onKeyDown={(event) => {
+          if (event.key === "Enter") event.currentTarget.blur()
+        }}
         className="font-mono"
         value={draft ?? hex}
         onFocus={(event) => event.target.select()}

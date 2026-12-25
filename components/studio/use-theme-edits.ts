@@ -16,7 +16,7 @@ import {
 } from "@/lib/studio"
 
 export function useThemeEdits() {
-  const { resolvedTheme, setTheme } = useTheme()
+  const { resolvedTheme } = useTheme()
   const mode: Mode = resolvedTheme === "dark" ? "dark" : "light"
   const [edits, setEdits, reset] = useLocalStorage<ThemeEdits>(
     "marble:studio",
@@ -54,7 +54,6 @@ export function useThemeEdits() {
     reset,
     setToken,
     resetToken,
-    toggleMode: () => setTheme(mode === "dark" ? "light" : "dark"),
     setDial: ({ name, unit }: Dial, value: number) =>
       setEdits((prev) => ({
         ...prev,

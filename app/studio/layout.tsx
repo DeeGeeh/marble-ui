@@ -4,6 +4,7 @@ import { componentTokens, tokenAliases } from "@/lib/component-tokens"
 import { componentPages } from "@/lib/components"
 import { examples } from "@/examples"
 import { Fit } from "@/components/docs/fit"
+import { SiteHeader } from "@/components/site/site-header"
 import { ComponentPicker } from "@/components/studio/component-picker"
 import { ThemePanel } from "@/components/studio/theme-panel"
 
@@ -43,10 +44,13 @@ export default async function StudioLayout({
   )
 
   return (
-    <div className="flex h-dvh overflow-hidden">
-      <ComponentPicker items={items} />
-      {children}
-      <ThemePanel tokensBySlug={tokensBySlug} aliases={aliases} />
+    <div className="flex h-dvh flex-col overflow-hidden">
+      <SiteHeader />
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+        <ComponentPicker items={items} />
+        {children}
+        <ThemePanel tokensBySlug={tokensBySlug} aliases={aliases} />
+      </div>
     </div>
   )
 }

@@ -15,9 +15,12 @@ export default async function StudioCanvas(props: PageProps<"/studio/[slug]">) {
   )
 
   return (
-    <main id={canvasId} className="min-w-0 flex-1 overflow-y-auto">
+    <main
+      id={canvasId}
+      className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain"
+    >
       <h1 className="sr-only">{page.title}</h1>
-      <div className="flex min-h-full flex-col items-center justify-center gap-10 p-10">
+      <div className="flex min-h-full flex-col items-center justify-center gap-10 p-4 lg:p-10">
         {demos.map(({ name, Example }) => (
           <div
             key={name}

@@ -1,14 +1,11 @@
 "use client"
 
-import { memo, useId, useState } from "react"
+import { memo, useId } from "react"
 import { useParams } from "next/navigation"
 import {
   ArrowUturnLeftIcon,
-  CheckIcon,
   ChevronDownIcon,
-  MoonIcon,
   Square2StackIcon,
-  SunIcon,
 } from "@heroicons/react/24/outline"
 import { useCopyToClipboard } from "usehooks-ts"
 
@@ -40,6 +37,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 import { Slider } from "@/components/ui/slider"
+import { toast } from "@/components/ui/toast"
 import { ColorPicker } from "./color-picker"
 import {
   liveStyleId,
@@ -66,37 +64,20 @@ export function ThemePanel({
       tokens: tokens.filter((token) => used.has(token)),
     }))
     .filter(({ tokens }) => tokens.length > 0)
-  const {
-    edits,
-    mode,
-    reset,
-    toggleMode,
-    setDial,
-    resetDial,
-    setToken,
-    resetToken,
-  } = useThemeEdits()
+  const { edits, mode, reset, setDial, resetDial, setToken, resetToken } =
+    useThemeEdits()
   const css = exportCss(edits)
 
   return (
     <aside
       id="theme-panel"
       aria-label="Theme"
-      className="flex w-80 shrink-0 flex-col border-l bg-sidebar"
+      className="flex h-1/2 shrink-0 flex-col border-t bg-sidebar lg:h-auto lg:w-80 lg:border-t-0 lg:border-l"
     >
       <style>{instantWhileDragging}</style>
       <style id={liveStyleId}>{liveCss(edits)}</style>
       <header className="flex h-14 shrink-0 items-center gap-1 border-b px-4">
         <h2 className="mr-auto font-heading font-bold">Theme</h2>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label="Toggle dark mode"
-          onClick={toggleMode}
-        >
-          <SunIcon className="dark:hidden" />
-          <MoonIcon className="hidden dark:block" />
-        </Button>
         <Button
           variant="ghost"
           size="icon-sm"
@@ -108,7 +89,7 @@ export function ThemePanel({
         </Button>
         <CopyCss css={css} />
       </header>
-      <div className="flex flex-1 flex-col gap-6 overflow-y-auto p-4">
+      <div className="flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
         <div className="flex flex-col gap-4">
           {dials.map((dial) => (
             <DialSlider
@@ -348,20 +329,21 @@ function ResetButton({
 
 function CopyCss({ css }: { css: string }) {
   const [, copy] = useCopyToClipboard()
-  const [copied, setCopied] = useState(false)
 
   return (
     <Button
       size="sm"
       disabled={!css}
       onClick={async () => {
-        if (!(await copy(css))) return
-        setCopied(true)
-        setTimeout(() => setCopied(false), 1600)
+        if (await copy(css))
+          toast.add({
+            title: "CSS copied",
+            description: "Paste it at the end of your stylesheet.",
+          })
       }}
     >
-      {copied ? <CheckIcon /> : <Square2StackIcon />}
-      {copied ? "Copied" : "Copy CSS"}
+      <Square2StackIcon />
+      Copy CSS
     </Button>
   )
 }
